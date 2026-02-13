@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão Prog II - Material Interativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4f46e5;
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .tag-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .tag-name {
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .tag-description {
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+
+        .tag-detail {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .tag {
+            color: #60a5fa;
+        }
+
+        .attribute {
+            color: #f87171;
+        }
+
+        .value {
+            color: #34d399;
+        }
+
+        .exercise {
+            background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px solid #93c5fd;
+        }
+
+        .exercise-title {
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-title i {
+            font-size: 1.5rem;
+        }
+
+        .hidden-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: white;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .show-answer {
+            max-height: 1000px;
+            padding: 20px;
+            border: 2px solid #10b981;
+        }
+
+        .toggle-btn {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .analogy {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #d97706;
+        }
+
+        .analogy-title {
+            color: #92400e;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tips {
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #10b981;
+        }
+
+        .tip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            color: #065f46;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        .interactive-demo {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .demo-btn {
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+            background: #f8fafc;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Revisão Programação II</h1>
+            <p class="subtitle">Estrutura HTML + JavaScript Interativo</p>
+        </header>
+
+        <div class="content">
+            <!-- Seção de Atividade Inicial -->
+            <section>
+                <h2><i class="fas fa-rocket"></i> Vamos começar!</h2>
+                <div class="exercise">
+                    <h3 class="exercise-title">
+                        <i class="fas fa-play-circle"></i>
+                        Atividade Prática
+                    </h3>
+                    <p>1. Abra o <strong>VS Code</strong></p>
+                    <p>2. Digite <code>!</code> e pressione <kbd>Enter</kbd></p>
+                    <p>3. Será criada automaticamente a estrutura básica:</p>
+
+                    <button class="toggle-btn" onclick="toggleAnswer('answer1')">
+                        <i class="fas fa-eye"></i> Mostrar Código Gerado
+                    </button>
+
+                    <div id="answer1" class="hidden-answer">
+                        <div class="code-block">
+
+
+                            <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+                        </div>
+                        <p><strong>Você se lembra o que significa cada uma dessas tags?</strong> Vamos revisar!</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Seção de Revisão das Tags -->
+            <section>
+                <h2><i class="fas fa-code"></i> Análise da Estrutura HTML</h2>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;!DOCTYPE html&gt;</div>
+                    <div class="tag-description"><strong>Não é uma tag</strong>, e sim uma declaração!</div>
+                    <div class="tag-detail">
+                        <p><strong>Função:</strong> Declaração do tipo de documento</p>
+                        <p><strong>Significado:</strong> Informa ao navegador que é HTML5</p>
+                        <p><strong>Importante:</strong> Primeira linha do documento</p>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;html lang="en"&gt;</div>
+                    <div class="tag-description">Elemento raiz do documento</div>
+                    <div class="tag-detail">
+                        <p><strong>Função:</strong> Contém TODO o conteúdo da página</p>
+                        <p><strong>lang="en":</strong> Idioma da página (inglês)</p>
+                        <p><strong>Para português:</strong> Use <code>lang="pt-BR"</code></p>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;head&gt;</div>
+                    <div class="tag-description">"Cabeça" do documento - configurações</div>
+                    <div class="tag-detail">
+                        <p><strong>Contém:</strong> Metadados e configurações</p>
+                        <p><strong>Importante:</strong> Título, CSS, scripts, codificação</p>
+                        <p><strong>Não aparece:</strong> Para o usuário final</p>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;meta charset="UTF-8"&gt;</div>
+                    <div class="tag-description">Codificação de caracteres</div>
+                    <div class="tag-detail">
+                        <p><strong>UTF-8:</strong> Suporta acentos, ç, caracteres especiais</p>
+                        <p><strong>Evita:</strong> Problemas com caracteres mal interpretados</p>
+                        <p><strong>Posição:</strong> Logo após &lt;head&gt;</p>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;meta name="viewport"&gt;</div>
+                    <div class="tag-description">Responsividade para mobile</div>
+                    <div class="tag-detail">
+                        <p><strong>width=device-width:</strong> Largura igual ao dispositivo</p>
+                        <p><strong>initial-scale=1.0:</strong> Zoom inicial 100%</p>
+                        <p><strong>Essencial:</strong> Para sites modernos</p>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;title&gt;Document&lt;/title&gt;</div>
+                    <div class="tag-description">Título da página</div>
+                    <div class="tag-detail">
+                        <p><strong>Aparece:</strong> Na aba do navegador</p>
+                        <p><strong>Importante:</strong> SEO e acessibilidade</p>
+                        <p><strong>Boa prática:</strong> Use títulos descritivos</p>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;body&gt;</div>
+                    <div class="tag-description">"Corpo" do documento</div>
+                    <div class="tag-detail">
+                        <p><strong>Contém:</strong> Todo conteúdo visível</p>
+                        <p><strong>Exemplos:</strong> Textos, imagens, formulários</p>
+                        <p><strong>Onde:</strong> Usuário interage</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analogia -->
+            <div class="analogy">
+                <div class="analogy-title">📚 Analogia para Entender</div>
+                <p><code>&lt;!DOCTYPE html&gt;</code> → "Este livro segue as regras da edição 5"</p>
+                <p><code>&lt;html&gt;</code> → "Este é um livro"</p>
+                <p><code>&lt;head&gt;</code> → "Página de rosto e índice"</p>
+                <p><code>&lt;title&gt;</code> → "Título do livro"</p>
+                <p><code>&lt;body&gt;</code> → "Conteúdo do livro (capítulos)"</p>
+            </div>
+
+            <!-- Exercício 1 -->
+            <section class="exercise">
+                <h2 class="exercise-title">
+                    <i class="fas fa-laptop-code"></i>
+                    Exercício 1 - Prática
+                </h2>
+                <p><strong>Crie um documento HTML com:</strong></p>
+                <div class="tips">
+                    <div class="tip"><i class="fas fa-check-circle"></i> Idioma em português brasileiro</div>
+                    <div class="tip"><i class="fas fa-check-circle"></i> Título "Minha Página de Revisão"</div>
+                    <div class="tip"><i class="fas fa-check-circle"></i> No Body: Título de revisão</div>
+                    <div class="tip"><i class="fas fa-check-circle"></i> Um parágrafo com seu nome</div>
+                    <div class="tip"><i class="fas fa-check-circle"></i> Um botão "Gerar Idade"</div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleAnswer('answerEx1')">
+                    <i class="fas fa-lightbulb"></i> Mostrar Resposta
+                </button>
+
+                <div id="answerEx1" class="hidden-answer">
+                    <div class="code-block">
+
+                        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Revisão Prog II&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Revisão Prog II&lt;/h1&gt;
+    &lt;p&gt;Meu nome é Jéssica&lt;/p&gt;
+    &lt;button&gt;Gerar Idade&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Exercício 2 -->
+            <section class="exercise">
+                <h2 class="exercise-title">
+                    <i class="fas fa-js-square"></i>
+                    Exercício 2 - JavaScript Interativo
+                </h2>
+                <p><strong>Criar arquivo JS que ao clicar no botão mostra a idade:</strong></p>
+
+                <button class="toggle-btn" onclick="toggleAnswer('answerEx2')">
+                    <i class="fas fa-lightbulb"></i> Mostrar Resposta
+                </button>
+
+                <div id="answerEx2" class="hidden-answer">
+                    <p><strong>HTML:</strong></p>
+                    <div class="code-block">
+                        <pre>
+HTML:
+&lt;script src="scriptJS.js"&gt;&lt;/script&gt;
+
+&lt;button onclick="gerarIdade()"&gt;Gerar Idade&lt;/button&gt;
+&lt;p id="idade"&gt;&lt;/p&gt;
+
+JS:
+function gerarIdade(){
+    let idade = document.getElementById("idade");
+    idade.innerHTML = "31 anos";
+}
+        </pre>
+                    </div>
+
+
+                    <p><strong>JavaScript (scriptJS.js):</strong></p>
+                    <div class="code-block">
+                        <span class="tag">function</span> gerarIdade(){
+
+                        <span class="tag">let</span> idade = document.getElementById(<span
+                            class="value">"idade"</span>);
+
+                        idade.innerHTML = <span class="value">"31 anos"</span>;
+
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercício 3 -->
+            <section class="exercise">
+                <h2 class="exercise-title">
+                    <i class="fas fa-puzzle-piece"></i>
+                    Exercício 3 - Manipulação Avançada
+                </h2>
+                <div class="tips">
+                    <div class="tip"><i class="fas fa-list-ol"></i> 3.1 Criar função para adicionar tag h1 via JS</div>
+                    <div class="tip"><i class="fas fa-list-ol"></i> 3.2 Adicionar id nessa tag</div>
+                    <div class="tip"><i class="fas fa-list-ol"></i> 3.3 Usar id para adicionar texto "Jéssica"</div>
+                    <div class="tip"><i class="fas fa-list-ol"></i> 3.4 Adicionar botão via JS com onclick</div>
+                    <div class="tip"><i class="fas fa-list-ol"></i> 3.5 Criar função alterarNome()</div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleAnswer('answerEx3')">
+                    <i class="fas fa-lightbulb"></i> Mostrar Resposta
+                </button>
+
+                <div id="answerEx3" class="hidden-answer">
+                    <p><strong>HTML:</strong></p>
+                    <div class="code-block">
+                        <pre>
+function criarTitulo() {
+    let titulo = document.createElement("h1");
+    titulo.id = "nome";
+    titulo.innerHTML = "Jéssica";
+    document.body.appendChild(titulo);
+}
+
+function criarBotao() {
+    let botao = document.createElement("button");
+    botao.innerHTML = "Alterar Nome";
+    botao.onclick = alterarNome;
+    document.body.appendChild(botao);
+}
+
+function alterarNome() {
+    let nome = document.getElementById("nome");
+
+    if (nome.innerHTML === "Jéssica") {
+        nome.innerHTML = "Maria";
+    } else {
+        nome.innerHTML = "Jéssica";
+    }
+}
+
+criarTitulo();
+criarBotao();
+        </pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Interativo -->
+            <div class="interactive-demo">
+                <h3><i class="fas fa-gamepad"></i> Demonstração Interativa</h3>
+                <p>Clique para ver os métodos JavaScript em ação:</p>
+
+                <button class="demo-btn" onclick="demoInnerHTML()">
+                    <i class="fas fa-code"></i> innerHTML
+                </button>
+
+                <button class="demo-btn" onclick="demoTextContent()">
+                    <i class="fas fa-text-height"></i> textContent
+                </button>
+
+                <button class="demo-btn" onclick="demoCreateElement()">
+                    <i class="fas fa-plus-circle"></i> createElement
+                </button>
+
+                <div id="demoArea"
+                    style="margin-top: 20px; min-height: 50px; padding: 15px; background: white; border-radius: 8px;">
+                </div>
+            </div>
+
+            <!-- Dicas Finais -->
+            <div class="tips">
+                <h3><i class="fas fa-graduation-cap"></i> Dicas Importantes</h3>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Sempre feche suas tags!</strong> HTML5 é mais flexível, mas boa prática é importante
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Use atributo lang</strong> correto para melhor acessibilidade
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Viewport é essencial</strong> para sites responsivos
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Evite document.write()</strong> em produção
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📖 Material de Apoio - Programação II | Estrutura HTML + JavaScript</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Clique nos botões para revelar as respostas!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Função para mostrar/ocultar respostas
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            answer.classList.toggle('show-answer');
+
+            const button = event.currentTarget;
+            if (answer.classList.contains('show-answer')) {
+                button.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar Resposta';
+            } else {
+                button.innerHTML = '<i class="fas fa-eye"></i> Mostrar Resposta';
+            }
+        }
+
+        // Demos interativas
+        function demoInnerHTML() {
+            const demo = document.getElementById('demoArea');
+            demo.innerHTML = '<strong style="color: #dc2626;">Este texto foi adicionado com innerHTML</strong> <br> <span style="color: #059669;">Ele interpreta tags HTML!</span>';
+        }
+
+        function demoTextContent() {
+            const demo = document.getElementById('demoArea');
+            demo.textContent = '<strong>Este texto foi adicionado com textContent</strong> - Ele NÃO interpreta tags HTML!';
+        }
+
+        function demoCreateElement() {
+            const demo = document.getElementById('demoArea');
+            demo.innerHTML = ''; // Limpa o conteúdo
+
+            const newElement = document.createElement('div');
+            newElement.style.background = 'linear-gradient(90deg, #fbbf24, #f59e0b)';
+            newElement.style.color = 'white';
+            newElement.style.padding = '15px';
+            newElement.style.borderRadius = '8px';
+            newElement.style.marginTop = '10px';
+            newElement.innerHTML = '✨ Elemento criado dinamicamente com createElement()!';
+
+            demo.appendChild(newElement);
+        }
+
+        // Inicializar algumas respostas ocultas
+        document.addEventListener('DOMContentLoaded', function () {
+            // Adicionar evento a todos os botões de toggle
+            const toggleButtons = document.querySelectorAll('.toggle-btn');
+            toggleButtons.forEach(button => {
+                const targetId = button.getAttribute('onclick').match(/'([^']+)'/)[1];
+                const target = document.getElementById(targetId);
+                if (!target.classList.contains('show-answer')) {
+                    button.innerHTML = '<i class="fas fa-eye"></i> Mostrar Resposta';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
